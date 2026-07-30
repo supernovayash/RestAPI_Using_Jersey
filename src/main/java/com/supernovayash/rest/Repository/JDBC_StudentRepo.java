@@ -90,5 +90,37 @@ public class JDBC_StudentRepo {
         ps.close();
 
     }
+    // update Student Data in DataBase
+
+    public void Update(Student s) throws SQLException {
+        String checkSql="select * from student where id=?";
+        PreparedStatement check = con.prepareStatement(checkSql);
+        check.setInt(1, s.getId());
+
+        ResultSet rs = check.executeQuery();
+
+        if (rs.next()) {
+
+            String updateSql = "UPDATE student SET name=?, score=? WHERE id=?";
+            PreparedStatement ps = con.prepareStatement(updateSql);
+
+            ps.setString(1, s.getName());
+            ps.setInt(2, s.getScore());
+            ps.setInt(3, s.getId());
+
+            ps.executeUpdate();
+            ps.close();
+
+        } else {
+
+            create(s);     // insert if id does not exist
+
+        }
+
+        rs.close();
+        check.close();
+
+
+    }
 
 }

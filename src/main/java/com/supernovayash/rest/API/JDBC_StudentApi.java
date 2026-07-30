@@ -57,5 +57,17 @@ public class JDBC_StudentApi {
 
     }
 
+    // update student in db using api
+    @PUT
+    @Path("/update")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Student updateStudent(Student student) throws SQLException {
+
+        repo.Update(student);
+
+        return student;
+    }
+
 }
 
